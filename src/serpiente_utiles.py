@@ -11,8 +11,7 @@ def ha_comido_serpiente(serpiente: list[tuple[int, int]], posicion_comida: tuple
     Devuelve:
     True si la cabeza de la serpiente está en la misma posición que la comida, False en caso contrario.
     '''
-    # TODO: Ejercicio 1
-    return False
+    return serpiente[0]==posicion_comida
 
 def comprueba_choque(serpiente: list[tuple[int, int]], paredes: list[list[tuple[int, int]]]) -> bool:
     '''
@@ -27,8 +26,13 @@ def comprueba_choque(serpiente: list[tuple[int, int]], paredes: list[list[tuple[
     Devuelve:
     True si la serpiente se ha chocado consigo misma o con las paredes, False en caso contrario.
     '''
-    # TODO: Ejercicio 2
-    return False 
+    if serpiente[0] in serpiente[1:]:
+        return True
+    for lista in paredes:
+        if serpiente[0] in lista:
+            return True
+    else:
+        return False
 
 def crece_serpiente(serpiente: list[tuple[int, int]]) -> None:
     '''
@@ -37,8 +41,7 @@ def crece_serpiente(serpiente: list[tuple[int, int]]) -> None:
     Parámetros:
     serpiente: Lista de tuplas representando las posiciones (columna, fila) de la serpiente.
     '''
-    # TODO: Ejercicio 3
-    pass
+    serpiente.append(serpiente[-1])
 
 def genera_comida_aleatoria(serpiente: list[tuple[int, int]], paredes: list[list[tuple[int, int]]], filas: int, columnas: int) -> tuple[int, int]:
     '''
@@ -53,8 +56,13 @@ def genera_comida_aleatoria(serpiente: list[tuple[int, int]], paredes: list[list
     Devuelve:
     Posición aleatoria para la comida (columna, fila).
     '''
-    # TODO: Ejercicio 4
-    return (0, 0)
+    x = random.randint(0, columnas-1)
+    y = random.randint(0, filas-1)
+    for pared in paredes:
+        while (x, y) in pared or (x, y) in serpiente:
+            x = random.randint(0, columnas-1)
+            y = random.randint(0, filas-1)
+    return (x, y)
 
 def mueve_serpiente(serpiente: list[tuple[int, int]], direccion: str, filas: int, columnas: int) -> None:
     '''
@@ -68,8 +76,14 @@ def mueve_serpiente(serpiente: list[tuple[int, int]], direccion: str, filas: int
     filas: Número de filas en el tablero de juego.
     columnas: Número de columnas en el tablero de juego.
     '''
-    # TODO: Ejercicio 5
-    pass
-
-
-
+    x = serpiente[0][0]
+    y = serpiente[0][1]
+    if direccion == 'Left':
+        serpiente.insert(0, ((x-1) % columnas, y)) 
+    elif direccion == 'Right':
+        serpiente.insert(0, ((x+1) % columnas, y))
+    elif direccion == 'Down':
+        serpiente.insert(0, (x, (y+1) % filas))
+    elif direccion == 'Up':
+        serpiente.insert(0, (x, (y-1) % filas))
+    serpiente.pop()
